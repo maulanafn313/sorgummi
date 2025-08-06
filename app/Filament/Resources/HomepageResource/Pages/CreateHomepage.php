@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Filament\Resources\HomepageResource\Pages;
+
+use App\Filament\Resources\HomepageResource;
+use Filament\Actions;
+use Filament\Resources\Pages\CreateRecord;
+
+class CreateHomepage extends CreateRecord
+{
+    protected static string $resource = HomepageResource::class;
+
+    protected function getRedirectUrl(): string
+    {
+        // Mengarahkan ke halaman daftar (index) dari resource ini
+        return static::getResource()::getUrl('index');
+    }
+}
